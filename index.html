@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සහයෝගී | ඔන්ලයින් සමූපකාර සහ ක්ෂුද්‍ර මූල්‍ය කළමනාකරණය</title>
+    <meta name="description" content="සහයෝගී - ක්ෂුද්‍ර මූල්‍ය මාෆියාවෙන් තොර, සාමාජික කේන්ද්‍රීය ඉතුරුම් සහ හදිසි සහන ණය ලබාදීමේ ඔන්ලයින් සමූපකාර ක්‍රමය.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-logo">🤝</div>
+                <div>
+                    <h1 class="brand-title">සහයෝගී</h1>
+                    <p class="brand-subtitle">Online Co-operative System</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="menu-item active" id="tabBtnHome" onclick="switchTab('home')">
+                    <span class="menu-icon">📊</span>
+                    <span>පාලන පැනලය (Dashboard)</span>
+                </button>
+                <button class="menu-item" id="tabBtnRegister" onclick="switchTab('register')">
+                    <span class="menu-icon">📝</span>
+                    <span>ලියාපදිංචි වීමේ පත්‍රය</span>
+                </button>
+                <button class="menu-item" id="tabBtnMember" onclick="switchTab('member')">
+                    <span class="menu-icon">👤</span>
+                    <span>සාමාජික ද්වාරය (Portal)</span>
+                </button>
+                <button class="menu-item" id="tabBtnAdmin" onclick="switchTab('admin')">
+                    <span class="menu-icon">🔑</span>
+                    <span>පාලක පැනලය (Admin)</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-switch-container">
+                    <span class="theme-label">වර්ණ තේමාව</span>
+                    <div class="theme-buttons">
+                        <button class="theme-btn active" id="themeBtnDark" onclick="setTheme('dark')">Dark</button>
+                        <button class="theme-btn" id="themeBtnLight" onclick="setTheme('light')">Light</button>
+                    </div>
+                </div>
+                <p class="footer-copy">&copy; 2026 සහයෝගී සමූපකාරය</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- SECTION: Dashboard Overview (Home) -->
+            <section id="secHome" class="tab-content active">
+                <header class="content-header">
+                    <h2>සහයෝගී සමාජ සත්කාරය</h2>
+                    <p>ක්ෂුද්‍ර මූල්‍ය මාෆියාවෙන් තොර සාධාරණ හෙටක් උදෙසා</p>
+                </header>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon savings">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-label">මුළු අරමුදල (Total Fund)</span>
+                            <h3 class="stat-value" id="lblTotalFund">LKR 0.00</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon members">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-label">සක්‍රීය සාමාජිකයින්</span>
+                            <h3 class="stat-value" id="lblActiveMembers">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon loans">⚡</div>
+                        <div class="stat-info">
+                            <span class="stat-label">නිකුත් කළ බිල්පත් ණය</span>
+                            <h3 class="stat-value" id="lblActiveLoans">LKR 0.00</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info banner -->
+                <div class="info-banner">
+                    <div class="info-banner-icon">ℹ️</div>
+                    <div class="info-banner-text">
+                        <h4>කොහොමද සහයෝගී ක්‍රියාත්මක වෙන්නේ?</h4>
+                        <p>සාමාජිකයෙක් ලෙස ලියාපදිංචි වී මාසිකව කුඩා දායක මුදලක් අපගේ බැංකු ගිණුමට තැන්පත් කරන්න. ඉන්පසු වතුර බිල, විදුලි බිල හෝ රීලෝඩ් වැනි හදිසි අවශ්‍යතා සඳහා පොලී රහිතව හෝ ඉතාම අඩු සාධාරණ සේවා ගාස්තුවකට ක්ෂණික ණය පහසුකම් ලබාගන්න.</p>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="panel">
+                    <h3 class="panel-title">මෑතකාලීන ගනුදෙනු (Recent Transactions)</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>දිනය</th>
+                                    <th>සාමාජිකයා</th>
+                                    <th>ගනුදෙනු වර්ගය</th>
+                                    <th>ප්‍රමාණය</th>
+                                    <th>තත්ත්වය</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tblRecentTransactions">
+                                <tr>
+                                    <td colspan="5" class="text-center">තවමත් ගනුදෙනු සිදුකර නොමැත.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Register Form -->
+            <section id="secRegister" class="tab-content">
+                <header class="content-header">
+                    <h2>නව සාමාජික ලියාපදිංචි කිරීමේ පත්‍රය</h2>
+                    <p>සහයෝගී පවුලේ සාමාජිකයෙකු වීමට පහත තොරතුරු නිවැරදිව පුරවන්න.</p>
+                </header>
+
+                <div class="panel">
+                    <form id="frmRegister" onsubmit="registerMember(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="regName" class="form-label">සම්පූර්ණ නම *</label>
+                                <input type="text" id="regName" class="form-control" required placeholder="උදා: කේ. ඒ. නිමල් පෙරේරා">
+                            </div>
+                            <div class="form-group">
+                                <label for="regNic" class="form-label">ජාතික හැඳුනුම්පත් අංකය (NIC) *</label>
+                                <input type="text" id="regNic" class="form-control" required placeholder="උදා: 199012345678 හෝ 901234567V">
+                            </div>
+                            <div class="form-group">
+                                <label for="regPhone" class="form-label">දුරකථන අංකය *</label>
+                                <input type="tel" id="regPhone" class="form-control" required placeholder="උදා: 0771234567">
+                            </div>
+                            <div class="form-group">
+                                <label for="regMonthlyFee" class="form-label">මාසික දායක මුදල (LKR) *</label>
+                                <select id="regMonthlyFee" class="form-control" required>
+                                    <option value="200">LKR 200.00</option>
+                                    <option value="500" selected>LKR 500.00</option>
+                                    <option value="1000">LKR 1,000.00</option>
+                                    <option value="2000">LKR 2,000.00</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-span-2">
+                                <label for="regAddress" class="form-label">ස්ථිර ලිපිනය *</label>
+                                <textarea id="regAddress" class="form-control" rows="2" required placeholder="උදා: අංක 45, ගාලු පාර, කළුතර."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="regProvince" class="form-label">පළාත (Province) *</label>
+                                <select id="regProvince" class="form-control" required onchange="populateDistricts()">
+                                    <option value="">පළාත තෝරන්න</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="regDistrict" class="form-label">දිස්ත්‍රික්කය (District) *</label>
+                                <select id="regDistrict" class="form-control" required onchange="populateDS()">
+                                    <option value="">පළාත මුලින් තෝරන්න</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="regDS" class="form-label">ප්‍රාදේශීය ලේකම් කොට්ඨාසය (DS) *</label>
+                                <select id="regDS" class="form-control" required>
+                                    <option value="">දිස්ත්‍රික්කය මුලින් තෝරන්න</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="regGN" class="form-label">ග්‍රාම නිලධාරී කොට්ඨාසය (GN) *</label>
+                                <input type="text" id="regGN" class="form-control" required placeholder="උදා: කළුතර දකුණ - 720">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">අයදුම්පත යොමු කරන්න (Register)</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION: Member Portal -->
+            <section id="secMember" class="tab-content">
+                <header class="content-header">
+                    <h2>සාමාජික ද්වාරය (Member Portal)</h2>
+                    <p>ඔබගේ ගිණුම් විස්තර පරික්ෂා කර ගැනීමට සහ ණය ඉල්ලුම් කිරීමට NIC අංකයෙන් ඇතුළු වන්න.</p>
+                </header>
+
+                <div class="login-box panel" id="memberLoginArea">
+                    <div class="form-group">
+                        <label for="txtMemberLoginNic" class="form-label">ඔබේ NIC අංකය ඇතුළත් කරන්න:</label>
+                        <input type="text" id="txtMemberLoginNic" class="form-control" placeholder="උදා: 199012345678">
+                    </div>
+                    <button class="btn btn-primary" onclick="loginMemberPortal()">ගිණුමට ඇතුළු වන්න (Login)</button>
+                </div>
+
+                <div id="memberDashboardArea" style="display: none;">
+                    <div class="portal-header">
+                        <div class="portal-user-info">
+                            <h3 id="lblMemberPortalName">නිමල් පෙරේරා</h3>
+                            <p>සාමාජික අංකය: <span id="lblMemberPortalId">SH-0001</span> | තත්ත්වය: <span class="badge badge-success" id="lblMemberPortalStatus">සක්‍රීය</span></p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="logoutMemberPortal()">පිටවන්න (Logout)</button>
+                    </div>
+
+                    <!-- Member Balance & Loan widgets -->
+                    <div class="portal-grid">
+                        <div class="panel portal-card">
+                            <h4>ඔබගේ මුළු ඉතුරුම් තැන්පතු</h4>
+                            <h2 class="portal-highlight" id="lblMemberSavings">LKR 0.00</h2>
+                            <p style="font-size:12px; color:var(--text-secondary);">තැන්පතු මුදල් බැංකු ගිණුමකට බැර කළ පසු මෙහි දිස්වේ.</p>
+                        </div>
+                        <div class="panel portal-card">
+                            <h4>ක්‍රියාකාරී ණය ශේෂය</h4>
+                            <h2 class="portal-highlight text-danger" id="lblMemberLoanBalance">LKR 0.00</h2>
+                            <p style="font-size:12px; color:var(--text-secondary);">ණය පියවූ පසු නැවත ණය ඉල්ලුම් කළ හැක.</p>
+                        </div>
+                    </div>
+
+                    <!-- Micro Loan Request Form -->
+                    <div class="panel">
+                        <h3 class="panel-title">හදිසි බිල්පත් / රීලෝඩ් ණය ඉල්ලුම්පත</h3>
+                        <form id="frmRequestLoan" onsubmit="requestLoan(event)">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="txtLoanType" class="form-label">ණය වර්ගය (Loan Category) *</label>
+                                    <select id="txtLoanType" class="form-control" required onchange="onLoanTypeChange()">
+                                        <option value="reload">දුරකථන රීලෝඩ් (Mobile Reload)</option>
+                                        <option value="electricity">විදුලි බිල්පත (Electricity Bill)</option>
+                                        <option value="water">වතුර බිල්පත (Water Bill)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="txtLoanAmount" class="form-label">අවශ්‍ය ණය මුදල (LKR) *</label>
+                                    <input type="number" id="txtLoanAmount" class="form-control" required min="100" max="2000" placeholder="උදා: 500">
+                                    <span class="help-text">උපරිම සීමාව රු. 2,000.00 කි.</span>
+                                </div>
+                                <div class="form-group col-span-2" id="divBillDetails">
+                                    <label for="txtBillDetails" class="form-label">දුරකථන අංකය හෝ ගිණුම් අංකය *</label>
+                                    <input type="text" id="txtBillDetails" class="form-control" required placeholder="දුරකථන අංකය ඇතුළත් කරන්න">
+                                    <span class="help-text" id="lblBillDetailsHelp">රීලෝඩ් එක දැමිය යුතු දුරකථන අංකය මෙහි ඇතුළත් කරන්න.</span>
+                                </div>
+                            </div>
+                            <div class="form-actions" style="margin-top:15px;">
+                                <button type="submit" class="btn btn-accent">ණය මුදල ඉල්ලුම් කරන්න</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- My Loan History -->
+                    <div class="panel">
+                        <h3 class="panel-title">මගේ ණය සහ ගනුදෙනු ඉතිහාසය</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>දිනය</th>
+                                        <th>වර්ගය</th>
+                                        <th>විස්තර</th>
+                                        <th>ප්‍රමාණය</th>
+                                        <th>තත්ත්වය</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblMemberHistory">
+                                    <tr>
+                                        <td colspan="5" class="text-center">කිසිදු ගනුදෙනුවක් සොයාගත නොහැක.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Admin Panel -->
+            <section id="secAdmin" class="tab-content">
+                <header class="content-header">
+                    <h2>සහයෝගී කළමනාකරණ පැනලය (Admin Dashboard)</h2>
+                    <p>සාමාජිකයින් අනුමත කිරීම, ණය නිකුත් කිරීම සහ ඉතුරුම් තැන්පත් කිරීම මෙහිදී සිදුකල හැක.</p>
+                </header>
+
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" id="btnAdminTabMembers" onclick="switchAdminTab('members')">👥 සාමාජිකයින් කළමනාකරණය</button>
+                    <button class="admin-tab-btn" id="btnAdminTabLoans" onclick="switchAdminTab('loans')">⚡ ණය ඉල්ලීම් සහ ගෙවීම්</button>
+                </div>
+
+                <!-- ADMIN SUBTAB: Members Management -->
+                <div id="subAdminMembers" class="admin-subtabactive">
+                    <div class="panel">
+                        <h3 class="panel-title">ලියාපදිංචි සාමාජික ලැයිස්තුව</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>නම (NIC)</th>
+                                        <th>දුරකථනය</th>
+                                        <th>ප්‍රදේශය</th>
+                                        <th>මාසික දායකත්වය</th>
+                                        <th>ඉතුරුම් ශේෂය</th>
+                                        <th>තත්ත්වය</th>
+                                        <th>ක්‍රියාමාර්ග</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblAdminMembersList">
+                                    <tr>
+                                        <td colspan="7" class="text-center">කිසිදු සාමාජිකයෙක් ලියාපදිංචි වී නොමැත.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Deposit Manual Savings Form -->
+                    <div class="panel">
+                        <h3 class="panel-title">මාසික සාමාජික මුදල් තැන්පත් කිරීම (බැංකු ගෙවීම් වාර්තා කිරීම)</h3>
+                        <form id="frmRecordDeposit" onsubmit="recordDeposit(event)">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="selDepositMember" class="form-label">සාමාජිකයා තෝරන්න *</label>
+                                    <select id="selDepositMember" class="form-control" required>
+                                        <option value="">සාමාජිකයෙක් තෝරන්න</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="txtDepositAmount" class="form-label">තැන්පත් මුදල (LKR) *</label>
+                                    <input type="number" id="txtDepositAmount" class="form-control" required placeholder="උදා: 500">
+                                </div>
+                                <div class="form-group">
+                                    <label for="txtDepositReceipt" class="form-label">බැංකු රිසිට්පත් අංකය / විස්තරය *</label>
+                                    <input type="text" id="txtDepositReceipt" class="form-control" required placeholder="උදා: Bank Deposit Ref #1234">
+                                </div>
+                            </div>
+                            <div class="form-actions" style="margin-top:15px;">
+                                <button type="submit" class="btn btn-primary">තැන්පතුව වාර්තා කරන්න</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ADMIN SUBTAB: Loans Management -->
+                <div id="subAdminLoans" class="admin-subtabactive" style="display: none;">
+                    <div class="panel">
+                        <h3 class="panel-title">ප්‍රතිපූරණය නොකළ ණය සහ නව ණය ඉල්ලීම්</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>සාමාජිකයා</th>
+                                        <th>ණය වර්ගය</th>
+                                        <th>විස්තරය (පෝන්/ගිණුම්)</th>
+                                        <th>මුදල</th>
+                                        <th>තත්ත්වය</th>
+                                        <th>ක්‍රියාමාර්ග</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tblAdminLoansList">
+                                    <tr>
+                                        <td colspan="6" class="text-center">ණය ඉල්ලීම් කිසිවක් නොමැත.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Record Loan Repayment -->
+                    <div class="panel">
+                        <h3 class="panel-title">ණය පියවීම් වාර්තා කිරීම (Record Loan Repayment)</h3>
+                        <form id="frmRecordRepayment" onsubmit="recordRepayment(event)">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="selRepayMember" class="form-label">සාමාජිකයා තෝරන්න *</label>
+                                    <select id="selRepayMember" class="form-control" required onchange="loadMemberActiveLoans()">
+                                        <option value="">සාමාජිකයෙක් තෝරන්න</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="selRepayLoan" class="form-label">පියවන ණය මුදල *</label>
+                                    <select id="selRepayLoan" class="form-control" required>
+                                        <option value="">මුලින් සාමාජිකයෙකු තෝරන්න</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="txtRepayAmount" class="form-label">ගෙවූ මුදල (LKR) *</label>
+                                    <input type="number" id="txtRepayAmount" class="form-control" required placeholder="උදා: 500">
+                                </div>
+                            </div>
+                            <div class="form-actions" style="margin-top:15px;">
+                                <button type="submit" class="btn btn-accent">ණය පියවීම සටහන් කරන්න</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script connection -->
+    <script src="app.js"></script>
+</body>
+</html>
